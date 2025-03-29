@@ -31,7 +31,7 @@ const baseOptions = {
 const transports = USE_LOKI ? createLokiTransport(LOKI_URL) : undefined;
 const baseLogger: Logger = pino(baseOptions, transports);
 
-function log(level: pino.Level, message: string, meta: Record<string, any> = {}) {
+function log(level: pino.Level, message: string, meta: Record<string, unknown> = {}) {
   const store = asyncLocalStorage.getStore() || new Map();
 
   // If meta contains an Error, extract its stack and message
@@ -51,18 +51,7 @@ function log(level: pino.Level, message: string, meta: Record<string, any> = {})
   });
 }
 
-export type LogLevel = 'trace' | 'debug' | 'info' | 'warn' | 'error' | 'fatal';
-
-// const logger = {
-//   trace: (msg: string, meta?: Record<string, any>) => log('trace', msg, meta),
-//   debug: (msg: string, meta?: Record<string, any>) => log('debug', msg, meta),
-//   info: (msg: string, meta?: Record<string, any>) => log('info', msg, meta),
-//   warn: (msg: string, meta?: Record<string, any>) => log('warn', msg, meta),
-//   error: (msg: string, meta?: Record<string, any>) => log('error', msg, meta),
-//   fatal: (msg: string, meta?: Record<string, any>) => log('fatal', msg, meta),
-// };
-
-const logger: Record<LogLevel, (msg: string, meta?: Record<string, any>) => void> = {
+const logger: Record<pino.Level, (msg: string, meta?: Record<string, unknown>) => void> = {
   trace: (msg, meta) => log('trace', msg, meta),
   debug: (msg, meta) => log('debug', msg, meta),
   info: (msg, meta) => log('info', msg, meta),

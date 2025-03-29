@@ -1,7 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
-import { asyncLocalStorage, logger, LogLevel } from './index';
+import { asyncLocalStorage, logger } from './index';
 import { v4 as uuidv4 } from 'uuid';
-import { customLogLevel } from './utils';
+import pino from 'pino';
+
+const customLogLevel = (res: Response): pino.Level => 
+  res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info'; // default to 'info' for non-4xx/5xx status codes
+
 
 export function requestLoggerMiddleware(req: Request, res: Response, next: NextFunction) {
   const traceId = req.headers['x-trace-id'] as string || uuidv4();
