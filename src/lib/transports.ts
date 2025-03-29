@@ -1,6 +1,6 @@
 import pino from 'pino';
 
-interface LokiTransportOptions {
+export interface LokiTransportOptions {
   host: string | undefined;
   username: string | undefined;
   password: string | undefined;

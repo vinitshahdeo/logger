@@ -1,13 +1,17 @@
 {
   "name": "logger",
   "version": "1.0.0",
-  "description": "Structured logger with Loki support",
+  "description": "Structured light-weight logger with Loki support",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc --declaration",
     "lint": "eslint . --ext .ts",
     "test": "node test.js"
+  },
+  "author": {
+    "name": "Vinit Shahdeo",
+    "url": "https://github.com/vinitshahdeo"
   },
   "dependencies": {
     "@types/pino": "^7.0.4",

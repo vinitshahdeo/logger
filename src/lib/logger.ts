@@ -1,6 +1,6 @@
 import pino, { Logger } from 'pino';
 import os from 'os';
-import { createLokiTransport } from './transports';
+import { createLokiTransport, LokiTransportOptions } from './transports';
 import { requestLoggerMiddleware } from './middleware';
 import { asyncLocalStorage } from './storage';
 
@@ -24,7 +24,7 @@ const baseOptions = {
       return { level: label.toUpperCase() };
     },
   },
-  timestamp: () => `,"timestamp":"${new Date().toISOString()}"`, // UTC
+  timestamp: () => `,"timestamp":"${new Date().toISOString()}"`, // Timestamp in UTC
   base: {
     service: SERVICE_NAME,
     environment: ENVIRONMENT,
@@ -33,7 +33,7 @@ const baseOptions = {
 };
 
 // Loki Transport
-const lokiOptions = {
+const lokiOptions: LokiTransportOptions = {
   host: LOKI_URL,
   username: LOKI_USERNAME,
   password: LOKI_PASSWORD,

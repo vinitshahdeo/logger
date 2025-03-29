@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 import pino from 'pino';
 
 const customLogLevel = (res: Response): pino.Level => 
-  res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info'; // default to 'info' for non-4xx/5xx status codes
+  res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info'; // Default to 'info' for non-4xx/5xx status codes
 
 
 export function requestLoggerMiddleware(req: Request, res: Response, next: NextFunction) {
