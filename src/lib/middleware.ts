@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import { asyncLocalStorage, logger } from './index';
+import { logger } from './logger';
+import { asyncLocalStorage } from './storage';
 import { v4 as uuidv4 } from 'uuid';
 import pino from 'pino';
 
@@ -26,17 +27,17 @@ export function requestLoggerMiddleware(req: Request, res: Response, next: NextF
     res.setHeader('x-correlation-id', correlationId);
 
     res.on('finish', () => {
-      // const logLevel = res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info';
-
       const logLevel = customLogLevel(res);
       const latencyMs = Date.now() - startTime; // Calculate latency
 
       logger[logLevel](
-        `Request ${req.method} ${req.url} - Response ${res.statusCode}`,
+        `${req.method} ${req.originalUrl || req.url} - ${res.statusCode}`,
         {
           http: {
             method: req.method,
-            path: req.originalUrl,
+            path: req.originalUrl || req.url,
+            query: req.query,
+            body: req.body,
             user_agent: req.headers['user-agent'],
             remote_ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
             status_code: res.statusCode,
