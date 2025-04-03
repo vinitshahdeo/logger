@@ -21,6 +21,11 @@
     "pino-loki": "^1.1.0",
     "uuid": "^9.0.1"
   },
+  "keywords": [
+    "logger",
+    "loki",
+    "pino"
+  ],
   "devDependencies": {
     "@eslint/js": "^9.23.0",
     "@types/express": "^5.0.1",

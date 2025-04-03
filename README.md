@@ -32,9 +32,9 @@ The logger can be configured using the following environment variables:
 | `NODE_ENV`           | Environment (development, production)    | `local`            |
 | `LOG_LEVEL`          | Log level (`trace`, `debug`, `info`, `warn`, `error`, `fatal`) | `info`             |
 | `USE_LOKI`           | Enable Loki transport (`true` or `false`) | `false`            |
-| `LOKI_URL`           | Loki endpoint for centralized logging    | `''` (disabled)    |
-| `LOKI_USERNAME`      | Loki basic auth username                 | `''`               |
-| `LOKI_PASSWORD`      | Loki basic auth password                 | `''`               |
+| `LOKI_URL`           | Loki endpoint for centralized logging    | -    |
+| `LOKI_USERNAME`      | Loki basic auth username                 | -               |
+| `LOKI_PASSWORD`      | Loki basic auth password                 | -              |
 | `LOG_BATCH_INTERVAL` | Interval (in seconds) for batching logs to Loki | `5`                |
 
 
@@ -102,6 +102,19 @@ export LOKI_URL='http://localhost:3100'
 export LOKI_USERNAME='admin'
 export LOKI_PASSWORD='password'
 ```
+
+## Log Levels
+
+Log levels classify and control log output volume, helping developers and admins filter logs by severity. Here’s a breakdown of log levels supported by this logger:
+
+| Log Level | Description                                                                                   | Usage Scenario                                                     |
+|----------|-----------------------------------------------------------------------------------------------|--------------------------------------------------------------------|
+| ![Fatal](https://img.shields.io/badge/fatal-red)   | Indicates a critical error causing the application to terminate unexpectedly.                  | Unrecoverable failures (e.g., database connection failure).         |
+| ![Error](https://img.shields.io/badge/error-orange) | Represents a failure or problem that the application can handle but needs attention.           | Exceptions, failed operations, or critical bugs.                    |
+| ![Warn](https://img.shields.io/badge/warn-yellow)  | Indicates a potential issue or a situation that might require investigation.                    | Deprecated API usage or resource constraints (e.g., low memory).    |
+| ![Info](https://img.shields.io/badge/info-blue)    | Provides informational messages about the normal functioning of the application.               | Startup messages, configuration settings, or significant operations.|
+| ![Debug](https://img.shields.io/badge/debug-lightgrey) | Supplies detailed information useful for diagnosing problems during development.               | Variable values, flow of execution, or internal state.              |
+| ![Trace](https://img.shields.io/badge/trace-brightgreen) | Offers the most granular level of logging, typically used for step-by-step tracing.             | In-depth analysis and debugging of code paths.                      |
 
 
 ## Distributed Tracing
