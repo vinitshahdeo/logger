@@ -12,7 +12,6 @@ A structured logging module for Node.js services, supporting contextual logging,
 - **Express Middleware**: Logs HTTP request details, including latency and response status.
 - **Kubernetes Friendly**: Designed to work seamlessly in containerized environments with distributed tracing support.
 
----
 
 ## Installation
 
@@ -22,7 +21,6 @@ Install the library and its dependencies:
 npm install @zzazz/logger
 ```
 
----
 
 ## Environment Variables
 
@@ -39,7 +37,6 @@ The logger can be configured using the following environment variables:
 | `LOKI_PASSWORD`      | Loki basic auth password                 | `''`               |
 | `LOG_BATCH_INTERVAL` | Interval (in seconds) for batching logs to Loki | `5`                |
 
----
 
 ## Usage
 
@@ -104,7 +101,6 @@ export USE_LOKI=true
 export LOKI_URL='http://localhost:3100'
 export LOKI_USERNAME='admin'
 export LOKI_PASSWORD='password'
-npm start
 ```
 
 
