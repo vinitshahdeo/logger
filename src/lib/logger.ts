@@ -3,22 +3,11 @@ import os from 'os';
 import { createLokiTransport, LokiTransportOptions } from './transports';
 import { requestLoggerMiddleware } from './middleware';
 import { asyncLocalStorage } from './storage';
-
-// Base configuration
-const SERVICE_NAME = process.env.SERVICE_NAME || 'unknown-service';
-const ENVIRONMENT = process.env.NODE_ENV || 'local';
-const LOG_LEVEL = process.env.LOG_LEVEL || 'info';
-
-// Loki Transport Configuration
-const USE_LOKI = process.env.USE_LOKI === 'true';
-const LOKI_URL = process.env.LOKI_URL;
-const LOKI_USERNAME = process.env.LOKI_USERNAME;
-const LOKI_PASSWORD = process.env.LOKI_PASSWORD;
-const LOKI_BATCH_INTERVAL = Number(process.env.LOG_BATCH_INTERVAL) || 5; // Default to 5 seconds
+import { config } from './config';
 
 // Configure Logger
 const baseOptions = {
-  level: LOG_LEVEL,
+  level: config.LOG_LEVEL,
   formatters: {
     level(label: string) {
       return { level: label.toUpperCase() };
@@ -26,20 +15,20 @@ const baseOptions = {
   },
   timestamp: () => `,"timestamp":"${new Date().toISOString()}"`, // Timestamp in UTC
   base: {
-    service: SERVICE_NAME,
-    environment: ENVIRONMENT,
+    service: config.SERVICE_NAME,
+    environment: config.ENVIRONMENT,
     host: os.hostname(),
   },
 };
 
 // Loki Transport
 const lokiOptions: LokiTransportOptions = {
-  host: LOKI_URL,
-  username: LOKI_USERNAME,
-  password: LOKI_PASSWORD,
-  interval: LOKI_BATCH_INTERVAL,
+  host: config.LOKI_URL,
+  username: config.LOKI_USERNAME,
+  password: config.LOKI_PASSWORD,
+  interval: config.LOG_BATCH_INTERVAL,
 };
-const transports = USE_LOKI ? createLokiTransport(lokiOptions) : undefined;
+const transports = config.USE_LOKI ? createLokiTransport(lokiOptions) : undefined;
 
 // Create the logger instance
 // If Loki transport is not used, fall back to console transport

@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc --declaration",
     "lint": "eslint . --ext .ts",
-    "test": "node test.js"
+    "lint:fix": "eslint . --ext .ts --fix"
   },
   "author": {
     "name": "Vinit Shahdeo",

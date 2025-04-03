@@ -1,4 +1,4 @@
-# Logger Module
+# Logger
 
 A structured logging module for Node.js services, supporting contextual logging, Pino, and Loki transport for Grafana integration.
 
