@@ -1,5 +1,5 @@
 {
-  "name": "logger",
+  "name": "@zzazz/logger",
   "version": "1.0.0",
   "description": "Structured light-weight logger with Loki support",
   "main": "dist/index.js",

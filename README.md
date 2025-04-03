@@ -25,10 +25,10 @@ npm install pino pino-loki uuid os async_hooks
 ## Usage
 ### Basic Logging
 ```typescript
-import loggers from './logger';
+import logger from './logger';
 
-loggers.info('Application started');
-loggers.error('Something went wrong', { error: new Error('Example error') });
+logger.info('Application started');
+logger.error('Something went wrong', { error: new Error('Example error') });
 ```
 
 ### Middleware for Express
@@ -40,28 +40,7 @@ const app = express();
 app.use(requestLoggerMiddleware);
 
 app.get('/', (req, res) => {
-  loggers.info('Handling request', { path: req.path });
+  logger.info('Handling request', { path: req.path });
   res.send('Hello World');
 });
 ```
-
-### Running with Loki
-Ensure `LOKI_URL` is set in the environment variables.
-```sh
-export LOKI_URL='http://localhost:3100'
-npm start
-```
-
-### Docker/Kubernetes Integration
-In Kubernetes, logs can be collected using Promtail and sent to Loki.
-```yaml
-containers:
-  - name: my-service
-    image: my-service:latest
-    env:
-      - name: LOKI_URL
-        value: "http://loki-service:3100"
-```
-
-## License
-MIT
