@@ -58,7 +58,25 @@ logger.debug('Debugging details', { userId: 123, action: 'login' });
 
 ### Middleware for Express
 
-The library includes a middleware for logging HTTP requests in Express applications. It logs request details, response status, and latency.
+The library includes a middleware for logging HTTP requests in Express applications. It logs request details, response status, and latency. It automatically generates or propagates `trace_id`, `span_id`, and `correlation_id` for each request and logs the following:
+
+- HTTP method and URL
+- Query parameters and request body
+- User agent and client IP
+- Response status code
+- Request latency (in milliseconds)
+
+#### How it Works
+
+- **Traceability Headers**:
+   - If `x-trace-id` or `x-correlation-id` headers are present in the incoming request, they are used. Otherwise, new IDs are generated using uuid.
+   - These IDs are added to the response headers for downstream services to use.
+
+- **Distributed Context**: The middleware uses AsyncLocalStorage to store and propagate `trace_id`, `span_id`, and `correlation_id` across asynchronous operations.
+
+- **Logging**: Logs request details, including latency and response status, at appropriate log levels (info, warn, or error).
+
+#### Usage
 
 ```typescript
 import express from 'express';
