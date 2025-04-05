@@ -14,9 +14,7 @@
     "url": "https://github.com/vinitshahdeo"
   },
   "dependencies": {
-    "@types/pino": "^7.0.4",
     "async_hooks": "^1.0.0",
-    "os": "^0.1.2",
     "pino": "^8.21.0",
     "pino-loki": "^1.1.0",
     "uuid": "^9.0.1"
