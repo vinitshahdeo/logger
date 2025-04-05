@@ -1,8 +1,8 @@
-# Logger
+# 📝 Logger
 
 A structured logging module for Node.js services, supporting contextual logging, Pino, and Loki transport for Grafana integration.
 
-## Features
+## ✨ Features
 
 - **Contextual Logging**: Automatically tracks `trace_id`, `span_id`, and `correlation_id` using `AsyncLocalStorage`.
 - **Structured Logging**: Outputs logs in JSON format with metadata like `service`, `environment`, and `host`.
@@ -13,7 +13,7 @@ A structured logging module for Node.js services, supporting contextual logging,
 - **Kubernetes Friendly**: Designed to work seamlessly in containerized environments with distributed tracing support.
 
 
-## Installation
+## ⚙️ Installation
 
 Install the library and its dependencies:
 
@@ -22,7 +22,7 @@ npm install @zzazz/logger
 ```
 
 
-## Environment Variables
+## 🌍 Environment Variables
 
 The logger can be configured using the following environment variables:
 
@@ -38,9 +38,9 @@ The logger can be configured using the following environment variables:
 | `LOG_BATCH_INTERVAL` | Interval (in seconds) for batching logs to Loki | `5`                |
 
 
-## Usage
+##  💡 Usage
 
-### Basic Logging
+### 📝 Basic Logging
 
 The logger provides multiple log levels (`trace`, `debug`, `info`, `warn`, `error`, `fatal`) and supports structured logging with metadata.
 
@@ -56,7 +56,7 @@ logger.error('Something went wrong', { error: new Error('Example error') });
 logger.debug('Debugging details', { userId: 123, action: 'login' });
 ```
 
-### Middleware for Express
+### 🌐 Middleware for Express
 
 The library includes a middleware for logging HTTP requests in Express applications. It logs request details, response status, and latency. It automatically generates or propagates `trace_id`, `span_id`, and `correlation_id` for each request and logs the following:
 
@@ -66,7 +66,7 @@ The library includes a middleware for logging HTTP requests in Express applicati
 - Response status code
 - Request latency (in milliseconds)
 
-#### How it Works
+#### 🛠️ How it Works
 
 - **Traceability Headers**:
    - If `x-trace-id` or `x-correlation-id` headers are present in the incoming request, they are used. Otherwise, new IDs are generated using uuid.
@@ -76,7 +76,7 @@ The library includes a middleware for logging HTTP requests in Express applicati
 
 - **Logging**: Logs request details, including latency and response status, at appropriate log levels (info, warn, or error).
 
-#### Usage
+#### 🖥️ Usage
 
 ```typescript
 import express from 'express';
@@ -97,7 +97,7 @@ app.listen(3000, () => {
 });
 ```
 
-### Error Logging
+### 🚨 Error Logging
 
 The logger automatically extracts error messages and stack traces from `Error` objects in the metadata. Please make sure that you pass `error` key in the metadata.
 
@@ -110,7 +110,7 @@ try {
 ```
 
 
-### Running with Loki
+### 📡 Running with Loki
 
 To enable Loki transport, set the `USE_LOKI` environment variable to `true` and provide the `LOKI_URL`, `LOKI_USERNAME`, and `LOKI_PASSWORD`.
 
@@ -121,7 +121,7 @@ export LOKI_USERNAME='admin'
 export LOKI_PASSWORD='password'
 ```
 
-## Log Levels
+## 📊 Log Levels
 
 Log levels classify and control log output volume, helping developers and admins filter logs by severity. Here’s a breakdown of log levels supported by this logger:
 
@@ -135,7 +135,7 @@ Log levels classify and control log output volume, helping developers and admins
 | ![Trace](https://img.shields.io/badge/trace-brightgreen) | Offers the most granular level of logging, typically used for step-by-step tracing.             | In-depth analysis and debugging of code paths.                      |
 
 
-## Distributed Tracing
+## 🕵️‍♂️ Distributed Tracing
 
 The logger supports distributed tracing by maintaining `trace_id`, `span_id`, and `correlation_id` across requests using `AsyncLocalStorage`.
 
