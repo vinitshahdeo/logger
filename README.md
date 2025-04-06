@@ -1,5 +1,7 @@
 # 📝 Logger
 
+![npm version](https://badge.fury.io/js/@zzazz%2Flogger.svg?icon=si%3Anpm) ![npm downloads](https://img.shields.io/npm/d18m/@zzazz/logger.svg)
+
 A structured logging module for Node.js services, supporting contextual logging, Pino, and Loki transport for Grafana integration.
 
 ## ✨ Features
