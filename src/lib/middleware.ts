@@ -3,6 +3,7 @@ import { logger } from './logger';
 import { asyncLocalStorage } from './storage';
 import { v4 as uuidv4 } from 'uuid';
 import pino from 'pino';
+import { getClientIp } from 'request-ip';
 
 const customLogLevel = (res: Response): pino.Level => 
   res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info'; // Default to 'info' for non-4xx/5xx status codes
@@ -29,6 +30,7 @@ export function requestLoggerMiddleware(req: Request, res: Response, next: NextF
     res.on('finish', () => {
       const logLevel = customLogLevel(res);
       const latencyMs = Date.now() - startTime; // Calculate latency
+      const clientIp = getClientIp(req);
 
       logger[logLevel](
         `${req.method} ${req.originalUrl || req.url} - ${res.statusCode}`,
@@ -40,6 +42,7 @@ export function requestLoggerMiddleware(req: Request, res: Response, next: NextF
             body: req.body,
             user_agent: req.headers['user-agent'],
             remote_ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+            client_ip: clientIp,
             status_code: res.statusCode,
             latency_ms: latencyMs,
           }
